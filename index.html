@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda de Contactos PWA</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="manifest" href="./manifest.json"/>
+  </head>
+  <script>
+     // Verifica que los service workers sean soportados
+    if ("serviceWorker" in navigator) {
+        // Usa el evento load para mejorar el rendimiento de carga
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js");
+        });
+    }
+  </script>
+  <body>
+    <div class="container">
+      <h1>Agenda de Contactos</h1>
+      
+      <header>
+        <button id="add-contact-btn" class="add-btn">Añadir</button>
+        
+        <div class="search-container">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar"
+          />
+        </div>
+      </header>
+
+      <!-- Modal para añadir/editar contacto -->
+      <div id="contact-modal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2 id="modal-title">Añadir Contacto</h2>
+          <form id="contact-form">
+            <input
+              type="text"
+              id="name-input"
+              placeholder="Nombre completo"
+              required
+            />
+            <input
+              type="tel"
+              id="phone-input"
+              placeholder="Teléfono"
+              required
+            />
+            <input
+              type="email"
+              id="email-input"
+              placeholder="Correo electrónico"
+              required
+            />
+            <div class="form-buttons">
+              <button type="submit" id="save-btn">Guardar</button>
+              <button type="button" id="cancel-btn">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <main>
+        <section class="contacts-section">
+          <div class="contacts-header">
+            <div class="header-name">Nombre</div>
+            <div class="header-phone">Teléfono</div>
+            <div class="header-email">Correo</div>
+            <div class="header-actions"></div>
+          </div>
+          <div id="contacts-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"
+      integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="index.js"></script>
+  </body>
+</html>
